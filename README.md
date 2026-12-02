@@ -9,6 +9,7 @@ Extension Chrome (Manifest V3) qui ajoute un inspecteur de boîte à n'importe q
 - Règles graduées en px en haut et à gauche de la fenêtre.
 - Tooltip : tag ou `data-slot`, `display`, taille, padding, marge, gap, et pour le texte : police, interlignage, graisse (axes variables inclus), espacement des lettres, couleur.
 - **Clic** pour figer l'aperçu, re-clic pour le libérer.
+- **Alt + survol** (sur un élément figé) : réglettes de distance en px entre l'élément figé et l'élément survolé, façon Figma.
 - L'overlay est isolé dans un Shadow DOM.
 
 ## Installation
@@ -21,6 +22,7 @@ Extension Chrome (Manifest V3) qui ajoute un inspecteur de boîte à n'importe q
 
 - Icône de la barre d'outils ou `Alt+Shift+I` : activer / désactiver.
 - Clic : figer / libérer l'aperçu.
+- `Alt` maintenu + survol d'un autre élément (aperçu figé) : affiche la distance entre les deux éléments. Relâcher `Alt` masque les réglettes.
 - `Échap` : libère l'aperçu figé, puis désactive l'inspecteur.
 
 ## Limites
