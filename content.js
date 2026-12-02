@@ -10,6 +10,9 @@
 
   let host = null, root = null, layer = null, tip = null, svg = null, boxes = null;
   let active = false, frozen = false, target = null, mouse = { x: 0, y: 0 }, raf = 0, ro = null;
+  let hover = null, alt = false;
+  const MEASURE = "#f97316";
+  const SVG_NS = "http://www.w3.org/2000/svg";
 
   const px = (v) => Math.round(parseFloat(v) || 0);
   const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
@@ -70,7 +73,7 @@
         if (el !== target) { if (ro) ro.disconnect(); target = el; ro = new ResizeObserver(schedule); ro.observe(el); }
         frozen = true;
       } else {
-        frozen = false;
+        frozen = false; hover = null; alt = false;
         onMove(e);
       }
       layer.style.cursor = frozen ? "default" : "crosshair";
@@ -93,8 +96,14 @@
   }
 
   function onMove(e) {
-    if (frozen) return;
     mouse = { x: e.clientX, y: e.clientY };
+    if (frozen) {
+      // Figé : on suit l'élément survolé pour la mesure (Alt + survol).
+      alt = e.altKey;
+      hover = pick(e.clientX, e.clientY);
+      schedule();
+      return;
+    }
     const el = pick(e.clientX, e.clientY);
     if (el !== target) {
       if (ro) ro.disconnect();
@@ -214,6 +223,86 @@
     if (ty + th > innerHeight - 4) ty = Math.max(RULER_T + 4, innerHeight - th - 4);
     tip.style.left = tx + "px";
     tip.style.top = ty + "px";
+
+    // Alt + survol : mesure entre l'élément figé et l'élément survolé.
+    if (frozen && alt && hover && hover !== target && hover.isConnected) {
+      const hr = hover.getBoundingClientRect();
+      box(hr.left, hr.top, hr.width, hr.height,
+        `outline:1px solid ${MEASURE};outline-offset:-1px;background:color-mix(in oklab, ${MEASURE} 12%, transparent);`);
+      drawMeasure(r, hr);
+    }
+  }
+
+  // Réglettes de distance façon Figma entre deux rectangles A (figé) et B (survolé).
+  function drawMeasure(A, B) {
+    const mk = (n, a, t) => {
+      const e = document.createElementNS(SVG_NS, n);
+      for (const k in a) e.setAttribute(k, a[k]);
+      if (t !== undefined) e.textContent = t;
+      svg.appendChild(e);
+    };
+    const line = (x1, y1, x2, y2, dash) =>
+      mk("line", { x1, y1, x2, y2, stroke: MEASURE, "stroke-width": 1, ...(dash ? { "stroke-dasharray": "3 3" } : {}) });
+    const pill = (cx, cy, v) => {
+      const t = `${Math.round(v)}`, w = t.length * 6 + 10, h = 14;
+      mk("rect", { x: cx - w / 2, y: cy - h / 2, width: w, height: h, rx: 4, fill: MEASURE });
+      mk("text", { x: cx, y: cy + 3, fill: "#fff", "text-anchor": "middle", "font-weight": 600 }, t);
+    };
+    // Réglette horizontale à la hauteur y, de x1 à x2.
+    const hRule = (x1, x2, y) => {
+      const d = Math.abs(x2 - x1);
+      if (d < 1) return;
+      line(x1, y, x2, y);
+      line(x1 + 0.5, y - 4, x1 + 0.5, y + 4); line(x2 - 0.5, y - 4, x2 - 0.5, y + 4);
+      pill((x1 + x2) / 2, y, d);
+    };
+    const vRule = (y1, y2, x) => {
+      const d = Math.abs(y2 - y1);
+      if (d < 1) return;
+      line(x, y1, x, y2);
+      line(x - 4, y1 + 0.5, x + 4, y1 + 0.5); line(x - 4, y2 - 0.5, x + 4, y2 - 0.5);
+      pill(x, (y1 + y2) / 2, d);
+    };
+    const contains = (o, i) => i.left >= o.left && i.right <= o.right && i.top >= o.top && i.bottom <= o.bottom;
+    const mid = (a, b) => (a + b) / 2;
+
+    if (contains(A, B) || contains(B, A)) {
+      const [o, i] = contains(A, B) ? [A, B] : [B, A];
+      const cx = mid(i.left, i.right), cy = mid(i.top, i.bottom);
+      vRule(o.top, i.top, cx); vRule(i.bottom, o.bottom, cx);
+      hRule(o.left, i.left, cy); hRule(i.right, o.right, cy);
+      return;
+    }
+
+    // Horizontal
+    const hSep = B.left >= A.right ? [A.right, B.left] : A.left >= B.right ? [B.right, A.left] : null;
+    if (hSep) {
+      const ov0 = Math.max(A.top, B.top), ov1 = Math.min(A.bottom, B.bottom);
+      let y;
+      if (ov0 < ov1) y = mid(ov0, ov1);
+      else {
+        y = mid(B.top, B.bottom);
+        // Extension pointillée depuis le bord du figé jusqu'à la hauteur de la réglette.
+        const ey = y < A.top ? A.top : A.bottom;
+        const ax = B.left >= A.right ? A.right : A.left;
+        line(ax, ey, ax, y, true);
+      }
+      hRule(hSep[0], hSep[1], y);
+    }
+    // Vertical
+    const vSep = B.top >= A.bottom ? [A.bottom, B.top] : A.top >= B.bottom ? [B.bottom, A.top] : null;
+    if (vSep) {
+      const ov0 = Math.max(A.left, B.left), ov1 = Math.min(A.right, B.right);
+      let x;
+      if (ov0 < ov1) x = mid(ov0, ov1);
+      else {
+        x = mid(B.left, B.right);
+        const ex = x < A.left ? A.left : A.right;
+        const ay = B.top >= A.bottom ? A.bottom : A.top;
+        line(ex, ay, x, ay, true);
+      }
+      vRule(vSep[0], vSep[1], x);
+    }
   }
 
   function drawRulers() {
@@ -257,6 +346,8 @@
     addEventListener("scroll", schedule, true);
     addEventListener("resize", schedule);
     addEventListener("keydown", onKey, true);
+    addEventListener("keyup", onKeyUp, true);
+    addEventListener("blur", onBlur);
     schedule();
     notify();
   }
@@ -267,9 +358,11 @@
     removeEventListener("scroll", schedule, true);
     removeEventListener("resize", schedule);
     removeEventListener("keydown", onKey, true);
+    removeEventListener("keyup", onKeyUp, true);
+    removeEventListener("blur", onBlur);
     if (ro) ro.disconnect();
     if (raf) cancelAnimationFrame(raf);
-    raf = 0; target = null; frozen = false;
+    raf = 0; target = null; frozen = false; hover = null; alt = false;
     if (host) host.remove();
     host = null;
     notify();
@@ -277,11 +370,23 @@
 
   // Échap : libère d'abord l'aperçu figé, puis désactive l'inspecteur.
   function onKey(e) {
+    if (e.key === "Alt") {
+      // Alt seul : active la mesure (sans déclencher le menu du navigateur).
+      e.preventDefault();
+      if (!alt) { alt = true; if (frozen) hover = pick(mouse.x, mouse.y); schedule(); }
+      return;
+    }
     if (e.key !== "Escape") return;
     e.preventDefault();
-    if (frozen) { frozen = false; layer.style.cursor = "crosshair"; schedule(); }
+    if (frozen) { frozen = false; hover = null; alt = false; layer.style.cursor = "crosshair"; schedule(); }
     else disable();
   }
+  function onKeyUp(e) {
+    if (e.key !== "Alt") return;
+    e.preventDefault();
+    alt = false; schedule();
+  }
+  function onBlur() { if (alt) { alt = false; schedule(); } }
   function notify() { try { chrome.runtime.sendMessage({ type: "inspect-state", active }); } catch (e) {} }
 
   window.__boxInspect = { toggle: () => (active ? disable() : enable()) };
