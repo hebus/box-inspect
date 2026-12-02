@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Box Inspect",
+  "version": "1.0.0",
+  "description": "Inspecteur de boîte (padding, gap, tailles, typographie, règles en px) inspiré de fluidfunctionalism.com.",
+  "permissions": ["activeTab", "scripting"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Inspect (Alt+Shift+I)",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+I" },
+      "description": "Activer/désactiver Inspect"
+    }
+  }
+}

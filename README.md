@@ -1,0 +1,33 @@
+# Box Inspect
+
+Extension Chrome (Manifest V3) qui ajoute un inspecteur de boîte à n'importe quelle page, inspiré du toggle « Inspect » de [fluidfunctionalism.com](https://www.fluidfunctionalism.com/docs/surfaces).
+
+## Fonctionnalités
+
+- Guides aux bords de l'élément survolé, remplissage du contenu.
+- Bandes de padding et de gap (flex/grid) avec leurs valeurs en px.
+- Règles graduées en px en haut et à gauche de la fenêtre.
+- Tooltip : tag ou `data-slot`, `display`, taille, padding, marge, gap, et pour le texte : police, interlignage, graisse (axes variables inclus), espacement des lettres, couleur.
+- **Clic** pour figer l'aperçu, re-clic pour le libérer.
+- L'overlay est isolé dans un Shadow DOM.
+
+## Installation
+
+1. Cloner ce dépôt.
+2. Ouvrir `chrome://extensions` et activer le mode développeur.
+3. « Charger l'extension non empaquetée » et sélectionner le dossier du dépôt.
+
+## Utilisation
+
+- Icône de la barre d'outils ou `Alt+Shift+I` : activer / désactiver.
+- Clic : figer / libérer l'aperçu.
+- `Échap` : libère l'aperçu figé, puis désactive l'inspecteur.
+
+## Limites
+
+- Les iframes d'un autre domaine ne sont pas inspectables.
+- Sur une page quelconque, les règles partent des bords de la fenêtre.
+
+## Licence
+
+MIT
