@@ -30,4 +30,4 @@ Extension Chrome (Manifest V3) qui ajoute un inspecteur de boîte à n'importe q
 
 ## Licence
 
-MIT
+MIT. L'icône est dérivée de [Phosphor Icons](https://phosphoricons.com) (`selection`, variante duotone), sous licence MIT.
