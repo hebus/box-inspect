@@ -44,6 +44,7 @@
         .b{position:fixed;pointer-events:none}
         .lbl{position:absolute;font:9px ui-monospace,Menlo,Consolas,monospace;color:#064e3b;
              display:flex;align-items:center;justify-content:center;width:100%;height:100%;overflow:hidden}
+        .lbl span{background:rgba(236,253,245,.94);color:#064e3b;padding:0 3px;border-radius:3px;line-height:12px}
         .tip{position:fixed;pointer-events:none;max-width:240px;padding:6px 8px;border-radius:8px;
              background:#111;color:#f4f4f5;font:11px/1.45 ui-monospace,Menlo,Consolas,monospace;
              box-shadow:0 4px 16px rgba(0,0,0,.35);white-space:pre-wrap;display:none}
@@ -121,7 +122,7 @@
     d.style.cssText = `left:${x}px;top:${y}px;width:${Math.max(0, w)}px;height:${Math.max(0, h)}px;${style}`;
     if (label !== undefined && w >= 14 && h >= 10) {
       const l = document.createElement("div");
-      l.className = "lbl"; l.textContent = label; d.appendChild(l);
+      l.className = "lbl"; const t = document.createElement("span"); t.textContent = label; l.appendChild(t); d.appendChild(l);
     }
     boxes.appendChild(d);
   }
