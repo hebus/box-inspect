@@ -1,41 +1,41 @@
 # Box Inspect
 
-🌐 **[Page de présentation et démo en direct](https://hebus.github.io/box-inspect/)**
+🌐 **[Landing page and live demo](https://hebus.github.io/box-inspect/)**
 
-Extension Chrome (Manifest V3) qui ajoute un inspecteur de boîte à n'importe quelle page, inspiré du toggle « Inspect » de [fluidfunctionalism.com](https://www.fluidfunctionalism.com/docs/surfaces).
+Chrome extension (Manifest V3) that adds a box inspector to any page, inspired by the "Inspect" toggle on [fluidfunctionalism.com](https://www.fluidfunctionalism.com/docs/surfaces).
 
-## Fonctionnalités
+## Features
 
-- Guides aux bords de l'élément survolé, remplissage du contenu.
-- Bandes de padding et de gap (flex/grid) avec leurs valeurs en px.
-- Règles graduées en px en haut et à gauche de la fenêtre.
-- Tooltip : tag ou `data-slot`, `display`, taille, padding, marge, gap, z-index (s'il est défini), et pour le texte : police, interlignage, graisse (axes variables inclus), espacement des lettres, couleur.
-- **Clic** pour figer l'aperçu, re-clic pour le libérer.
-- **Alt + survol** (sur un élément figé) : réglettes de distance en px entre l'élément figé et l'élément survolé, façon Figma.
-- L'overlay est isolé dans un Shadow DOM.
+- Guides along the edges of the hovered element, content fill.
+- Padding and gap (flex/grid) bands with their values in px.
+- Pixel rulers along the top and left of the window.
+- Tooltip: tag or `data-slot`, `display`, size, padding, margin, gap, z-index (when set), and for text: font, line height, weight (variable axes included), letter spacing, color.
+- **Click** to freeze the preview, click again to release it.
+- **Alt + hover** (on a frozen element): distance rulers in px between the frozen element and the hovered one, Figma-style.
+- The overlay is isolated in a Shadow DOM.
 
 ## Installation
 
-1. Cloner ce dépôt.
-2. Ouvrir `chrome://extensions` et activer le mode développeur.
-3. « Charger l'extension non empaquetée » et sélectionner le dossier du dépôt.
+1. Clone this repository.
+2. Open `chrome://extensions` and turn on Developer mode.
+3. Click "Load unpacked" and select the repository folder.
 
-## Utilisation
+## Usage
 
-- Icône de la barre d'outils ou `Alt+Shift+I` : activer / désactiver.
-- Clic : figer / libérer l'aperçu.
-- `Alt` maintenu + survol d'un autre élément (aperçu figé) : affiche la distance entre les deux éléments. Relâcher `Alt` masque les réglettes.
-- `Échap` : libère l'aperçu figé, puis désactive l'inspecteur.
+- Toolbar icon or `Alt+Shift+I`: toggle on / off.
+- Click: freeze / release the preview.
+- Hold `Alt` + hover another element (with a frozen preview): shows the distance between the two elements. Releasing `Alt` hides the rulers.
+- `Esc`: releases the frozen preview, then turns the inspector off.
 
-## Limites
+## Limitations
 
-- Les iframes d'un autre domaine ne sont pas inspectables.
-- Sur une page quelconque, les règles partent des bords de la fenêtre.
+- Cross-origin iframes can't be inspected.
+- On an arbitrary page, the rulers start from the window edges.
 
-## Site de présentation
+## Landing page
 
-Le dossier `site/` contient la page GitHub Pages (déployée par `.github/workflows/pages.yml` à chaque push sur `main`). La démo en direct charge le vrai `content.js`, copié dans le site au moment du déploiement. Pour la voir en local : `cp content.js site/content.js && python -m http.server -d site`.
+The `site/` folder contains the GitHub Pages site (deployed by `.github/workflows/pages.yml` on every push to `main`). The live demo loads the real `content.js`, copied into the site at deploy time. To view it locally: `cp content.js site/content.js && python -m http.server -d site`.
 
-## Licence
+## License
 
-MIT. L'icône est dérivée de [Phosphor Icons](https://phosphoricons.com) (`selection`, variante duotone), sous licence MIT.
+MIT. The icon is derived from [Phosphor Icons](https://phosphoricons.com) (`selection`, duotone variant), MIT licensed.
