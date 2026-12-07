@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Box Inspect — the box inspector for Chrome</title>
+<meta name="description" content="Hover any element on a page: padding, margins, gap, sizes, typography, z-index and pixel distances. A free, open-source Chrome extension.">
+<meta property="og:title" content="Box Inspect — the box inspector for Chrome">
+<meta property="og:description" content="Padding, gap, sizes, typography, z-index and pixel distances, right on the page.">
+<meta property="og:image" content="assets/shot-padding.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a class="brand" href="#"><img src="assets/icon.png" alt="">Box Inspect</a>
+    <div class="links"><a href="#essayer">Try it</a><a href="#captures">Screenshots</a><a href="#installer">Install</a><a href="https://github.com/hebus/box-inspect">GitHub</a></div>
+  </nav>
+
+  <header class="hero">
+    <span class="pill">Chrome extension · free · open source</span>
+    <h1>See the <em>box</em><br>behind every pixel.</h1>
+    <p class="lead">Hover any element on a web page and Box Inspect overlays its padding, margins, gap, size, typography and z-index. No DevTools needed.</p>
+    <div class="cta">
+      <a class="btn primary" href="#installer">Install the extension</a>
+      <a class="btn" href="#essayer">▶ Try it live</a>
+    </div>
+    <p class="fr"><span class="flag" role="img" aria-label="French flag"></span> Made in France</p>
+    <div class="mock" aria-hidden="true">
+      <div class="stage" data-p="24">
+        <div class="inner"><i></i><div class="gapbar">16</div><i></i><i></i></div>
+        <div class="tag"><b>card</b><br><span>flex col · 420 × 168</span><br>padding 24px<br>gap 16px<br>z-index 10</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="fonctions">
+    <h2 class="reveal">Everything about an element, at a glance</h2>
+    <p class="sub reveal">No more juggling between the Styles tab and the page: the information appears right where you're looking.</p>
+    <div class="grid">
+      <div class="card reveal"><div class="ic">🟩</div><h3>Visible padding & gap</h3><p>Inner spacing and flex/grid gaps are colored and labeled in px.</p></div>
+      <div class="card reveal"><div class="ic">📐</div><h3>Pixel rulers</h3><p>Rulers in px line the window and follow the hovered element.</p></div>
+      <div class="card reveal"><div class="ic">🔤</div><h3>Typography</h3><p>Font, size, line height, weight (variable axes included), letter spacing and color.</p></div>
+      <div class="card reveal"><div class="ic">🧱</div><h3>Sizes & z-index</h3><p>Display, dimensions, margins and z-index in a compact tooltip.</p></div>
+      <div class="card reveal"><div class="ic">📌</div><h3>Freeze the preview</h3><p>One click freezes the element; another releases it. Esc to quit.</p></div>
+      <div class="card reveal"><div class="ic">↔️</div><h3>Figma-style distances</h3><p>Freeze an element, hold <kbd>Alt</kbd> and hover another: the distance in px appears.</p></div>
+    </div>
+  </section>
+
+  <section id="essayer">
+    <h2 class="reveal">Try it right now</h2>
+    <p class="sub reveal">This is the extension's real code, running on a demo page. Move your mouse, click to freeze, hold <kbd>Alt</kbd> to measure.</p>
+    <div class="browser reveal">
+      <div class="bar"><b></b><b></b><b></b><span class="url">acme.example/demo</span></div>
+      <div class="frame" id="frame">
+        <iframe id="demo" src="sandbox.html" title="Demo page"></iframe>
+        <div class="start"><button class="btn primary" id="go">▶ Start the inspector</button></div>
+      </div>
+    </div>
+    <p class="hint"><kbd>Esc</kbd> to quit the demo · on mobile, use a desktop browser</p>
+  </section>
+
+  <section id="captures">
+    <h2 class="reveal">In pictures</h2>
+    <p class="sub reveal">Screenshots taken with the extension on the demo page.</p>
+    <div class="shots">
+      <div class="shot reveal"><figure><img src="assets/shot-padding.png" alt="Padding and gap of a card" loading="lazy"><figcaption><b>Padding and gap.</b> Green bands show each spacing with its value in px.</figcaption></figure></div>
+      <div class="shot reveal"><figure><img src="assets/shot-measure.png" alt="Distance between two elements" loading="lazy"><figcaption><b>Distances.</b> Freeze an element, hold Alt: the orange rulers give the exact gap.</figcaption></figure></div>
+      <div class="shot reveal"><figure><img src="assets/shot-text.png" alt="Typography of a heading" loading="lazy"><figcaption><b>Typography.</b> Font, size, line height, weight and color of the hovered text.</figcaption></figure></div>
+      <div class="shot reveal"><figure><img src="assets/shot-zindex.png" alt="z-index of a badge" loading="lazy"><figcaption><b>z-index.</b> Shown in the tooltip whenever it's set.</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section id="installer">
+    <h2 class="reveal">Install in 3 steps</h2>
+    <p class="sub reveal">The extension isn't on the Chrome Web Store (yet): load it in developer mode.</p>
+    <ol class="steps">
+      <li class="reveal"><span><a href="https://github.com/hebus/box-inspect/archive/refs/heads/main.zip"><b>Download the repository</b></a> (or clone it) and unzip it.</span></li>
+      <li class="reveal"><span>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</span></li>
+      <li class="reveal"><span>Click <b>Load unpacked</b> and select the folder.</span></li>
+    </ol>
+    <div class="keys">
+      <div class="reveal"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>I</kbd> toggle on / off</div>
+      <div class="reveal"><kbd>Click</kbd> freeze / release the preview</div>
+      <div class="reveal"><kbd>Alt</kbd> + hover: measure the distance</div>
+      <div class="reveal"><kbd>Esc</kbd> release, then quit</div>
+    </div>
+  </section>
+
+  <footer>
+    Box Inspect · <span class="flag" role="img" aria-label="French flag"></span> Made in France · MIT license · <a href="https://github.com/hebus/box-inspect">source code on GitHub</a><br>
+    Icon derived from <a href="https://phosphoricons.com">Phosphor Icons</a> (MIT). Inspired by <a href="https://www.fluidfunctionalism.com/docs/surfaces">fluidfunctionalism.com</a>.
+  </footer>
+</div>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // Demo: inject the real content.js into the demo iframe
+  const frame = document.getElementById("frame"), ifr = document.getElementById("demo");
+  document.getElementById("go").addEventListener("click", () => {
+    const d = ifr.contentDocument;
+    if (!d) return;
+    const s = d.createElement("script");
+    s.src = new URL("content.js", location.href).href;
+    d.body.appendChild(s);
+    ifr.contentWindow.focus();
+    frame.classList.add("on");
+    ifr.contentWindow.addEventListener("keydown", (e) => { if (e.key === "Escape") setTimeout(() => { if (!ifr.contentDocument.querySelector("[data-inspect-ui]")) { frame.classList.remove("on"); } }, 50); }, true);
+  });
+</script>
+</body>
+</html>
