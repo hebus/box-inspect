@@ -76,7 +76,7 @@ h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;line-height:1.1;text-ali
 .keys div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;color:var(--dim);font-size:15px}
 .keys kbd{margin-right:6px}
 
-footer{margin-top:110px;padding:34px 0 50px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-align:center}
+footer{margin-top:60px;padding:34px 0 50px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-align:center}
 footer a{color:var(--text)}
 
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
@@ -85,6 +85,14 @@ footer a{color:var(--text)}
 @media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){nav.top .links{display:none}.shots,.grid,.keys{grid-template-columns:1fr}}
 
-.fr{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:14px;color:var(--dim)}
 .flag{display:inline-block;width:22px;height:15px;border-radius:3px;overflow:hidden;vertical-align:-2px;background:linear-gradient(90deg,#1d4ed8 33.3%,#fff 33.3% 66.6%,#e11d48 66.6%)}
 footer .flag{margin:0 2px}
+
+.title{position:relative;width:fit-content;margin:0 auto}
+.ribbon{position:absolute;right:-6px;top:-34px;width:44px;height:104px;display:flex;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite}
+.ribbon i{flex:1}
+.ribbon i:nth-child(1){background:#1d4ed8}
+.ribbon i:nth-child(2){background:#fff}
+.ribbon i:nth-child(3){background:#e11d48}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media (max-width:760px){.ribbon{right:-4px;top:-70px;transform:scale(.7)}}
