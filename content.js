@@ -202,7 +202,8 @@
     const dir = cs.display.includes("flex") ? (cs.flexDirection.startsWith("column") ? " col" : " row") : "";
     const meta = `${slot ? target.tagName.toLowerCase() + " · " : ""}${cs.display}${dir} · ${Math.round(r.width)} × ${Math.round(r.height)}`;
     let html = `<b>${esc(anchor)}</b>${frozen ? ' <span class="dim">· figé</span>' : ""}\n<span class="dim">${esc(meta)}</span>\npadding ${short(pad)} · margin ${short(mar)}`;
-    if (gi.gap) html += `\ngap ${gi.gap}`;
+    if (gi.gap) html += `\ngap ${gi.gap}px`;
+    if (cs.zIndex !== "auto") html += `\nz-index ${esc(cs.zIndex)}`;
     if (hasDirectText(target)) {
       const fvs = cs.fontVariationSettings;
       const axes = fvs && fvs !== "normal"
